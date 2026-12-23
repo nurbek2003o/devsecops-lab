@@ -69,7 +69,7 @@ jobs:
             --json-output=semgrep.json --sarif-output=semgrep.sarif app/
       - name: Upload Semgrep SARIF
         if: always() && hashFiles('semgrep.sarif') != ''
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: semgrep.sarif
           category: semgrep
@@ -176,7 +176,7 @@ jobs:
           limit-severities-for-sarif: true
           exit-code: "0"
       - name: Upload Trivy SARIF
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: trivy.sarif
           category: trivy
